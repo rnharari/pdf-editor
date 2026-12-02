@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/*  */
 :root{color-scheme:dark;--bg:#1a0f1f;--panel:#21142a;--panel2:#2c1d37;--line:#3f2d4b;--ink:#fff;--mute:#c9bad6;--rose:#ff8fa3;--dusk:#8f7aa8}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -679,16 +678,11 @@ async function buildPdf(){
  }
  return{bytes:await out.save(),lost};
 }
-let dl=null;
-(async()=>{for(let i=0;i<40&&!(window.claude&&window.claude.use);i++)await new Promise(r=>setTimeout(r,250));try{if(window.claude&&window.claude.use)dl=await window.claude.use('downloads')}catch{}})();
-function fallbackSave(bytes,name){const u=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'})),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('Download started. If nothing appears, open this page in its own browser tab and try again.')}
+function saveFile(bytes,name){const u=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'})),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
 $('#dl').onclick=async()=>{
  finishEdit();const btn=$('#dl');btn.disabled=true;toast('Building your PDF…');
  try{const {bytes,lost}=await buildPdf(),name=S.name.replace(/\.pdf$/i,'')+'-edited.pdf';
-  if(lost)toast('Some characters are not in the built-in PDF fonts and were saved as “?”.');
-  if(dl){try{await dl.save({filename:name,data:new Blob([bytes],{type:'application/pdf'})});if(!lost)toast(`Saved ${name}`)}
-   catch(err){const c=err&&err.code;if(c==='declined')toast('Download cancelled.');else if(c==='rate_limited')toast('A save prompt is already open.');else if(c==='host_unavailable')toast('This app cannot save files. Open the page in a browser to download.');else fallbackSave(bytes,name)}}
-  else fallbackSave(bytes,name);
+  saveFile(bytes,name);toast(lost?'Some characters are not in the built-in PDF fonts and were saved as “?”.':`Saved ${name}`);
  }catch(err){console.error(err);toast('The PDF could not be built: '+(err&&err.message||err))}
  finally{btn.disabled=false}
 };
