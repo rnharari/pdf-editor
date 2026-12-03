@@ -8,7 +8,11 @@ A free PDF editor that runs entirely in your browser. Open a PDF, change it, and
 
 - **Edit existing text**: choose the "edit text" tool (or press `E`) and click any line to rewrite it. Clear a line completely to delete it.
 - **Add content**: text, freehand drawing, highlights, whiteout, rectangles, ellipses, lines, arrows, images and a drawn signature.
-- **Arrange pages**: rotate, duplicate, insert blank pages, reorder (drag the thumbnails), delete, and add pages from other PDFs.
+- **Arrange pages**: rotate, duplicate, insert blank pages, reorder (drag the thumbnails) and delete.
+- **Merge PDFs**: combine several PDFs into one, in the order you choose, and optionally pick which pages to take from each file (for example `1-3, 5`).
+- **Download as PDF or Word**: save the edited PDF, or a Word (.docx) file in one of two styles:
+  - *Editable text*: words, fonts, sizes, bold, highlights and images you can change in Word. The layout is simplified, and drawings and shapes are left out.
+  - *Exact look*: every page as a picture, identical to the PDF, but the text can't be edited.
 - **Undo and redo**, zoom, keyboard shortcuts, and a layout that works on phones.
 
 ## Keyboard shortcuts
@@ -35,4 +39,4 @@ A free PDF editor that runs entirely in your browser. Open a PDF, change it, and
 
 ## How it works
 
-It's a single `index.html` file with no build step. It uses [PDF.js](https://mozilla.github.io/pdf.js/) to display pages and [pdf-lib](https://pdf-lib.js.org/) to write the edited PDF, both loaded from cdnjs.
+It's a single `index.html` file with no build step. It uses [PDF.js](https://mozilla.github.io/pdf.js/) to display pages, [pdf-lib](https://pdf-lib.js.org/) to write the edited PDF and [JSZip](https://stuk.github.io/jszip/) to package Word files, all loaded from cdnjs.
